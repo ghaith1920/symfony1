@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Message - SportShop{% endblock %}
+
+{% block body %}
+<div class="page-header text-center">
+    <h1 class="display-5 mb-3"><i class="bi bi-envelope-plus me-3"></i>Nouveau Message</h1>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="post" action="{{ path('account_messages_new') }}">
+                    <div class="mb-3">
+                        <label for="receiver" class="form-label">Destinataire</label>
+                        <select name="receiver_id" id="receiver" class="form-select" required>
+                            <option value="">Sélectionnez un utilisateur</option>
+                            {% for user in users %}
+                                <option value="{{ user.id }}">{{ user.firstname }} {{ user.lastname }} ({{ user.email }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="content" class="form-label">Message</label>
+                        <textarea name="content" id="content" class="form-control" rows="5" required placeholder="Tapez votre message..."></textarea>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ path('account_messages') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Annuler
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send me-2"></i>Envoyer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

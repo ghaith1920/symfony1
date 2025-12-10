@@ -1,0 +1,86 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Conversation avec {{ otherUser.firstname }} - SportShop{% endblock %}
+
+{% block body %}
+<div class="page-header text-center">
+    <h1 class="display-5 mb-3">
+        <i class="bi bi-chat-dots me-3"></i>Conversation avec {{ otherUser.firstname }} {{ otherUser.lastname }}
+    </h1>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-people me-2"></i>Conversations</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="{{ path('account_messages') }}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-arrow-left me-2"></i>Retour aux messages
+                </a>
+                <a href="{{ path('account_messages_new') }}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-plus-circle me-2"></i>Nouveau message
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-0">{{ otherUser.firstname }} {{ otherUser.lastname }}</h5>
+                    <small class="text-muted">{{ otherUser.email }}</small>
+                </div>
+            </div>
+            <div class="card-body" id="messages-container" style="height: 500px; overflow-y: auto; background-color: #f8f9fa;">
+                {% if messages is empty %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-chat-quote display-4 text-muted"></i>
+                        <p class="text-muted mt-3">Aucun message dans cette conversation</p>
+                    </div>
+                {% else %}
+                    {% for message in messages %}
+                        <div class="mb-3 {% if message.sender.id == app.user.id %}text-end{% endif %}">
+                            <div class="d-inline-block {% if message.sender.id == app.user.id %}bg-primary text-white{% else %}bg-white border{% endif %} rounded p-3" 
+                                 style="max-width: 70%;">
+                                <div class="d-flex align-items-center mb-2">
+                                    <strong class="me-2">{{ message.sender.firstname }} {{ message.sender.lastname }}</strong>
+                                    <small class="{% if message.sender.id == app.user.id %}text-white-50{% else %}text-muted{% endif %}">
+                                        {{ message.createdAt|date('d/m/Y H:i') }}
+                                    </small>
+                                    {% if message.sender.id != app.user.id and not message.isRead %}
+                                        <span class="badge bg-warning text-dark ms-2">Nouveau</span>
+                                    {% endif %}
+                                </div>
+                                <p class="mb-0">{{ message.content }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <div class="card-footer bg-white">
+                <form method="post" action="{{ path('account_messages_send', {id: otherUser.id}) }}">
+                    <div class="input-group">
+                        <textarea name="content" class="form-control" rows="2" placeholder="Tapez votre message..." required></textarea>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send me-1"></i>Envoyer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Auto-scroll to bottom on page load
+    window.addEventListener('load', function() {
+        const container = document.getElementById('messages-container');
+        if (container) {
+            container.scrollTop = container.scrollHeight;
+        }
+    });
+</script>
+{% endblock %}
+

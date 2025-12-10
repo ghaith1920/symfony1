@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - SportShop{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <i class="bi bi-box-arrow-in-right display-4 text-primary"></i>
+                    <h2 class="mt-3">Connexion</h2>
+                    <p class="text-muted">Connectez-vous à votre compte SportShop</p>
+                </div>
+
+                {% if error %}
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">
+                            <i class="bi bi-envelope me-2"></i>Email
+                        </label>
+                        <input type="email" 
+                               id="username" 
+                               name="_username" 
+                               class="form-control form-control-lg" 
+                               value="{{ last_username }}" 
+                               required 
+                               autofocus
+                               placeholder="votre@email.com">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            <i class="bi bi-lock me-2"></i>Mot de passe
+                        </label>
+                        <input type="password" 
+                               id="password" 
+                               name="_password" 
+                               class="form-control form-control-lg" 
+                               required
+                               placeholder="••••••••">
+                    </div>
+
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                    <div class="d-grid mb-3">
+                        <button class="btn btn-primary btn-lg" type="submit">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+                        </button>
+                    </div>
+                </form>
+
+                <div class="text-center">
+                    <p class="text-muted mb-0">
+                        Pas encore de compte ? 
+                        <a href="{{ path('app_register') }}" class="text-primary text-decoration-none">
+                            <strong>Créez-en un ici</strong>
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

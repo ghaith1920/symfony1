@@ -1,0 +1,143 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - Administration{% endblock %}
+
+{% block body %}
+<div class="page-header text-center">
+    <h1 class="display-5 mb-3"><i class="bi bi-speedometer2 me-3"></i>Tableau de bord</h1>
+    <p class="lead">Vue d'ensemble de votre plateforme</p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card border-primary">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="bg-primary bg-opacity-10 rounded p-3 me-3">
+                        <i class="bi bi-box-seam text-primary fs-2"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-0">{{ totalProducts }}</h3>
+                        <small class="text-muted">Produits totaux</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card border-warning">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="bg-warning bg-opacity-10 rounded p-3 me-3">
+                        <i class="bi bi-check-circle text-warning fs-2"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-0">{{ pendingProducts }}</h3>
+                        <small class="text-muted">Produits en attente</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card border-info">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="bg-info bg-opacity-10 rounded p-3 me-3">
+                        <i class="bi bi-people text-info fs-2"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-0">{{ pendingVendors }}</h3>
+                        <small class="text-muted">Vendeurs en attente</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card border-success">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <div class="bg-success bg-opacity-10 rounded p-3 me-3">
+                        <i class="bi bi-cart-check text-success fs-2"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-0">{{ pendingOrders }}</h3>
+                        <small class="text-muted">Commandes en attente</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-lightning-charge me-2"></i>Actions rapides</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ path('admin_product_list') }}" class="btn btn-outline-primary">
+                        <i class="bi bi-box-seam me-2"></i>Gérer les produits
+                    </a>
+                    <a href="{{ path('admin_product_approval') }}" class="btn btn-outline-warning">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Approuver les produits
+                        {% if pendingProducts > 0 %}
+                            <span class="badge bg-warning text-dark ms-2">{{ pendingProducts }}</span>
+                        {% endif %}
+                    </a>
+                    <a href="{{ path('admin_vendor_list') }}" class="btn btn-outline-info">
+                        <i class="bi bi-people me-2"></i>
+                        Gérer les vendeurs
+                        {% if pendingVendors > 0 %}
+                            <span class="badge bg-info text-white ms-2">{{ pendingVendors }}</span>
+                        {% endif %}
+                    </a>
+                    <a href="{{ path('admin_order_list') }}" class="btn btn-outline-success">
+                        <i class="bi bi-cart-check me-2"></i>
+                        Gérer les commandes
+                        {% if pendingOrders > 0 %}
+                            <span class="badge bg-success ms-2">{{ pendingOrders }}</span>
+                        {% endif %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Informations</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-3">
+                        <i class="bi bi-check-circle text-success me-2"></i>
+                        <strong>Produits approuvés:</strong> {{ totalProducts - pendingProducts }}
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-clock text-warning me-2"></i>
+                        <strong>Produits en attente:</strong> {{ pendingProducts }}
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-people text-info me-2"></i>
+                        <strong>Vendeurs en attente:</strong> {{ pendingVendors }}
+                    </li>
+                    <li class="mb-3">
+                        <i class="bi bi-cart text-success me-2"></i>
+                        <strong>Commandes totales:</strong> {{ totalOrders }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

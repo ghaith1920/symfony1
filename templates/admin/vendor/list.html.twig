@@ -1,0 +1,101 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Vendeurs - Admin{% endblock %}
+
+{% block body %}
+<div class="page-header text-center">
+    <h1 class="display-5 mb-3"><i class="bi bi-people me-3"></i>Gestion des Vendeurs</h1>
+    <p class="lead">Approuver ou rejeter les demandes de vendeurs</p>
+</div>
+
+<div class="mb-4">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ path('admin_dashboard') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-speedometer2 me-2"></i>Tableau de bord
+                </a>
+                <a href="{{ path('admin_product_list') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-box-seam me-2"></i>Tous les produits
+                </a>
+                <a href="{{ path('admin_product_approval') }}" class="btn btn-outline-warning">
+                    <i class="bi bi-check-circle me-2"></i>Approbation produits
+                </a>
+                <a href="{{ path('admin_vendor_list') }}" class="btn btn-info">
+                    <i class="bi bi-people me-2"></i>Gestion vendeurs
+                </a>
+                <a href="{{ path('admin_order_list') }}" class="btn btn-outline-success">
+                    <i class="bi bi-cart-check me-2"></i>Gestion commandes
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                {% if vendors is empty %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-inbox display-1 text-muted"></i>
+                        <h3 class="mt-3">Aucune demande de vendeur</h3>
+                    </div>
+                {% else %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Email</th>
+                                    <th>Statut</th>
+                                    <th>Date de demande</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for vendor in vendors %}
+                                    <tr>
+                                        <td>{{ vendor.firstname }} {{ vendor.lastname }}</td>
+                                        <td>{{ vendor.email }}</td>
+                                        <td>
+                                            {% if vendor.isSellerApproved %}
+                                                <span class="badge bg-success">
+                                                    <i class="bi bi-check-circle me-1"></i>Approuvé
+                                                </span>
+                                            {% else %}
+                                                <span class="badge bg-warning text-dark">
+                                                    <i class="bi bi-clock me-1"></i>En attente
+                                                </span>
+                                            {% endif %}
+                                        </td>
+                                        <td>-</td>
+                                        <td>
+                                            {% if not vendor.isSellerApproved %}
+                                                <form method="post" action="{{ path('admin_vendor_approve', {id: vendor.id}) }}" class="d-inline">
+                                                    <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Approuver ce vendeur ?')">
+                                                        <i class="bi bi-check-circle me-1"></i>Approuver
+                                                    </button>
+                                                </form>
+                                                <form method="post" action="{{ path('admin_vendor_reject', {id: vendor.id}) }}" class="d-inline">
+                                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Rejeter cette demande ? Le rôle vendeur sera retiré.')">
+                                                        <i class="bi bi-x-circle me-1"></i>Rejeter
+                                                    </button>
+                                                </form>
+                                            {% else %}
+                                                <span class="text-muted">Déjà approuvé</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

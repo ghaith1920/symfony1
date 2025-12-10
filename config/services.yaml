@@ -1,0 +1,17 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  App\:
+    resource: '../src/'
+    exclude:
+      - '../src/DependencyInjection/'
+      - '../src/Entity/'
+      - '../src/Kernel.php'
+
+  App\Twig\CategoryExtension:
+    tags: ['twig.extension']
+  
+  App\Twig\NotificationExtension:
+    tags: ['twig.extension']

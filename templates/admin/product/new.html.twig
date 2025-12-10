@@ -1,0 +1,111 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau produit - Administration{% endblock %}
+
+{% block body %}
+<div class="page-header text-center">
+    <h1 class="display-5 mb-3"><i class="bi bi-plus-circle me-3"></i>Créer un nouveau produit</h1>
+</div>
+
+{% if not isSeller %}
+<div class="mb-4">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ path('admin_dashboard') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-speedometer2 me-2"></i>Tableau de bord
+                </a>
+                <a href="{{ path('admin_product_list') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-box-seam me-2"></i>Tous les produits
+                </a>
+                <a href="{{ path('admin_product_approval') }}" class="btn btn-outline-warning">
+                    <i class="bi bi-check-circle me-2"></i>Approbation produits
+                </a>
+                <a href="{{ path('admin_vendor_list') }}" class="btn btn-outline-info">
+                    <i class="bi bi-people me-2"></i>Gestion vendeurs
+                </a>
+                <a href="{{ path('admin_order_list') }}" class="btn btn-outline-success">
+                    <i class="bi bi-cart-check me-2"></i>Gestion commandes
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': ''}}) }}
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        {{ form_label(form.name, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.name) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_label(form.slug, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.slug, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.slug) }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.description, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': '4'}}) }}
+                    {{ form_errors(form.description) }}
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        {{ form_label(form.price, null, {'label_attr': {'class': 'form-label'}}) }}
+                        <div class="input-group">
+                            {{ form_widget(form.price, {'attr': {'class': 'form-control'}}) }}
+                            <span class="input-group-text">TND</span>
+                        </div>
+                        {{ form_errors(form.price) }}
+                    </div>
+                    <div class="col-md-6">
+                        {{ form_label(form.stock, null, {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.stock, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.stock) }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.category, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.category, {'attr': {'class': 'form-select'}}) }}
+                    {{ form_errors(form.category) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.imageFile, null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(form.imageFile, {'attr': {'class': 'form-control', 'accept': 'image/*'}}) }}
+                    <div class="form-text">Formats acceptés: JPG, PNG. Taille max: 5MB</div>
+                    {{ form_errors(form.imageFile) }}
+                </div>
+
+                {% if isSeller %}
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>Note:</strong> Votre produit sera soumis à l'approbation d'un administrateur avant d'être visible sur le site.
+                    </div>
+                {% endif %}
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="{{ path('admin_product_list') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Annuler
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle me-2"></i>Enregistrer le produit
+                    </button>
+                </div>
+
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
